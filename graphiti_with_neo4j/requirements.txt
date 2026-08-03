@@ -1,0 +1,5 @@
+graphiti-core>=0.17.0
+python-dotenv>=1.0.0
+openai>=1.0.0
+neo4j>=5.26.0
+

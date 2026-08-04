@@ -10,16 +10,44 @@ Agent의 데이터베이스(예: `tasks.db`)로부터 **지식 그래프**로 �
 
 ## 동작 개요 (무엇을 하는가)
 
-```text
-┌─────────────────┐     ┌──────────────────┐     ┌─────────────────┐
-│  tasks.db       │     │  Graphiti        │     │  Neo4j          │
-│  (채팅 기록)      │────▶│  episode 추출     │────▶│  Entity / Edge  │
-│  user↔assistant │     │  + 임베딩         │      │  + Episode      │
-└─────────────────┘     └────────┬─────────┘     └────────┬────────┘
-                                 │                        │
-                                 ▼                        ▼
-                        LiteLLM Gateway          Browser :7474
-                        gpt-5.5 / titan-embed-v2   search.py
+```mermaid
+flowchart TB
+  subgraph Source["tasks.db (채팅 기록)"]
+    DB[(tasks.db)]
+    TURN["user ↔ assistant turn"]
+  end
+
+  subgraph Graphiti["Graphiti"]
+    EP[episode 추출]
+    EMB[임베딩]
+  end
+
+  subgraph Neo4j["Neo4j"]
+    ENT[Entity / Edge]
+    EPS[Episode]
+  end
+
+  subgraph LiteLLM["LiteLLM Gateway"]
+    LLM[gpt-5.5]
+    VEC[titan-embed-v2]
+  end
+
+  subgraph View["조회"]
+    BR["Browser :7474"]
+    SP[search.py]
+  end
+
+  DB --> TURN
+  TURN --> EP
+  EP --> EMB
+  EP --> ENT
+  EMB --> EPS
+  EP -->|엔티티·관계 추출| LLM
+  EMB -->|벡터| VEC
+  ENT --> BR
+  EPS --> BR
+  ENT --> SP
+  EPS --> SP
 ```
 
 1. **읽기** — `data/tasks.db`에서 user 메시지와 바로 다음 assistant 답변을 한 쌍(**turn**)으로 묶습니다.

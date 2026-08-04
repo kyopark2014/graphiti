@@ -1,6 +1,6 @@
 # Graphiti + Neo4j (local)
 
-채팅 앱(`agentic-work/application`)이 남긴 `tasks.db` 대화를 **지식 그래프**로 만들고, Neo4j Browser에서 관계를 보는 로컬 도구입니다.
+Agent의 데이터베이스(예: `tasks.db`)로부터 **지식 그래프**로 만들고, Neo4j Browser에서 관계를 보는 로컬 도구입니다.
 
 - **저장소**: Neo4j 5.26 (Docker)
 - **추출·검색 AI**: LiteLLM Gateway (앱과 동일) — LLM `gpt-5.5`, Embedding `titan-embed-v2`

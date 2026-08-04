@@ -13,8 +13,8 @@ Agent의 데이터베이스(예: `tasks.db`)로부터 **지식 그래프**로 �
 ```text
 ┌─────────────────┐     ┌──────────────────┐     ┌─────────────────┐
 │  tasks.db       │     │  Graphiti        │     │  Neo4j          │
-│  (채팅 기록)    │────▶│  episode 추출    │────▶│  Entity / Edge  │
-│  user↔assistant │     │  + 임베딩        │     │  + Episode      │
+│  (채팅 기록)      │────▶│  episode 추출     │────▶│  Entity / Edge  │
+│  user↔assistant │     │  + 임베딩         │      │  + Episode      │
 └─────────────────┘     └────────┬─────────┘     └────────┬────────┘
                                  │                        │
                                  ▼                        ▼
